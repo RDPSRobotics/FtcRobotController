@@ -18,6 +18,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 public class Webcam {
     private AprilTagProcessor aprilTagProcessor;
@@ -127,7 +128,7 @@ public class Webcam {
                 AprilTagClusterDetection cluster = (AprilTagClusterDetection) detection;
 
                 return cluster;
-                // Process your cluster here
+
             }
         }
 

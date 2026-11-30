@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.teamcode.Mechanism.Webcam;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 
-@Disabled
+
 @Autonomous (name = "Close Red")
 public class SimpleAuto extends OpMode {
     //---------------Driving Variables------------
