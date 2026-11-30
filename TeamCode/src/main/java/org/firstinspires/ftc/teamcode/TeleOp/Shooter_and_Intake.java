@@ -34,11 +34,6 @@ public class Shooter_and_Intake extends OpMode {
             case START:
                 if (gamepad1.rightTriggerWasPressed()){
 
-                   intake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                   intake.setTargetPosition(28);
-                   intake.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                   intake.setPower(0.2);
-
                    state = ShootingState.SHOOT;
                 }
                 break;
@@ -48,7 +43,7 @@ public class Shooter_and_Intake extends OpMode {
 
                 flywheel.setVelocity(highVelocity);
 
-                if (flywheel.getVelocity() >= (highVelocity * 2) - 20) {
+                if (flywheel.getVelocity() >= (highVelocity) - 20) {
                     resetRuntime();
                     state = ShootingState.SHOOT;
                 }
