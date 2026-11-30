@@ -14,7 +14,6 @@ enum ShootState{START, SHOOT, INTAKE, END}
 @TeleOp
 public class Shooting extends OpMode {
 
-    //Before you delete this. This was made by people named Cheyenne Maston, Cody Barreto, Eric Wei. I helped them make it as Club President - Cheeno Tinio
 
     //--------------Shooter Variables-------------
     public DcMotorEx rFlywheel;
