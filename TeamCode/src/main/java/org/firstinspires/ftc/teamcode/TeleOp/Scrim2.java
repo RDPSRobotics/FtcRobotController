@@ -132,6 +132,6 @@ public class Scrim2 extends OpMode {
     }
 
     public void autoAlignment(){
-        
+
     }
 }
