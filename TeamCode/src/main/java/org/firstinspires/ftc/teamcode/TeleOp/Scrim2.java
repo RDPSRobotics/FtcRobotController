@@ -118,12 +118,12 @@ public class Scrim2 extends OpMode {
 
     public void setIntake() {
 
-        if (gamepad1.right_bumper) {
+        if (gamepad1.right_bumper && state != ShootingState.INTAKE) {
 
             intake.setPower(0.5);
 
         }
-        else {
+        else if (state != ShootingState.INTAKE) {
 
             intake.setPower(0);
 

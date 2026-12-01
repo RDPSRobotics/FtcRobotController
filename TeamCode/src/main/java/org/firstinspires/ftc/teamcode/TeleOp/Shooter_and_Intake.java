@@ -13,7 +13,7 @@ public class Shooter_and_Intake extends OpMode {
 
     DcMotorEx flywheel;
     PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(0,0,0,14.8);
-    double highVelocity = 1275;
+    double highVelocity = 1300;
     double lowVelocity = 0;
     double velocityTolerance = 20;
     ShootingState state = ShootingState.START;
@@ -50,8 +50,9 @@ public class Shooter_and_Intake extends OpMode {
                 }
 
                 break;
+
             case INTAKE:
-                intake.setPower(0.5);
+                intake.setPower(0.20);
 
                 if (getRuntime() > 2) {
                     resetRuntime();
@@ -59,6 +60,7 @@ public class Shooter_and_Intake extends OpMode {
                     state = ShootingState.END;
                 }
                 break;
+
             case END:
                 flywheel.setVelocity(lowVelocity);
 
