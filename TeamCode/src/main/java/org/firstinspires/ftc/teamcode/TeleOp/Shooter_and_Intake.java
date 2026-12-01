@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 enum ShootingState {START,SHOOT,INTAKE,END}
 @TeleOp
@@ -12,7 +13,9 @@ public class Shooter_and_Intake extends OpMode {
 
 
     DcMotorEx flywheel;
-    double highVelocity = 1375;
+
+    PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(0,0,0,14.8);
+    double highVelocity = 1275;
     double lowVelocity = 0;
     ShootingState state = ShootingState.START;
 
@@ -39,20 +42,19 @@ public class Shooter_and_Intake extends OpMode {
                 break;
             case SHOOT:
 
-                intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
                 flywheel.setVelocity(highVelocity);
 
-                if (flywheel.getVelocity() >= (highVelocity) - 20) {
+                if (flywheel.getVelocity() >= highVelocity) {
+
                     resetRuntime();
-                    state = ShootingState.SHOOT;
+                    state = ShootingState.INTAKE;
                 }
 
                 break;
             case INTAKE:
                 intake.setPower(0.5);
 
-                if (getRuntime() > 1) {
+                if (getRuntime() > 2) {
                     resetRuntime();
 
                     state = ShootingState.END;
