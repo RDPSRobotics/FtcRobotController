@@ -11,14 +11,12 @@ enum ShootingState {START,SHOOT,INTAKE,END}
 @TeleOp
 public class Shooter_and_Intake extends OpMode {
 
-
     DcMotorEx flywheel;
-
     PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(0,0,0,14.8);
     double highVelocity = 1275;
     double lowVelocity = 0;
+    double velocityTolerance = 20;
     ShootingState state = ShootingState.START;
-
     DcMotorEx intake;
 
     @Override
@@ -26,6 +24,7 @@ public class Shooter_and_Intake extends OpMode {
 
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, fpidfCoefficients);
         flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
 
         intake = hardwareMap.get(DcMotorEx.class, "intake");
@@ -44,7 +43,7 @@ public class Shooter_and_Intake extends OpMode {
 
                 flywheel.setVelocity(highVelocity);
 
-                if (flywheel.getVelocity() >= highVelocity) {
+                if (Math.abs(flywheel.getVelocity() - highVelocity) <= velocityTolerance) {
 
                     resetRuntime();
                     state = ShootingState.INTAKE;
