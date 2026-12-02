@@ -19,9 +19,9 @@ public class Scrim2 extends OpMode {
     //------------------Shooter Variables----------------
     DcMotorEx flywheel;
     PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(0,0,0,14.8);
-    double highVelocity = 1275;
+    double highVelocity = 1300;
     double lowVelocity = 0;
-    double velocityTolerance = 20;
+    double velocityTolerance = 60;
     ShootingState state = ShootingState.START;
 
     //-------------------Intake Variables---------------------
@@ -62,7 +62,7 @@ public class Scrim2 extends OpMode {
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
-        drive.drive(forward,-strafe,rotate);
+        drive.driveFieldRelative(forward,strafe,rotate);
     }
 
     public void Shoot() {
@@ -79,9 +79,7 @@ public class Scrim2 extends OpMode {
             case SHOOT:
                 flywheel.setVelocity(highVelocity);
 
-                double error = Math.abs(flywheel.getVelocity() - highVelocity);
-
-                if (error <= velocityTolerance) {
+                if (Math.abs(flywheel.getVelocity() - highVelocity) <= velocityTolerance) {
 
                     resetRuntime();
                     state = ShootingState.INTAKE;
