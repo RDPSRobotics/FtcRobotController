@@ -62,7 +62,7 @@ public class Scrim2 extends OpMode {
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
-        drive.driveFieldRelative(forward,strafe,rotate);
+        drive.drive(forward,-strafe,rotate);
     }
 
     public void Shoot() {
@@ -87,7 +87,7 @@ public class Scrim2 extends OpMode {
                 break;
 
             case INTAKE:
-                intake.setPower(0.5);
+                intake.setPower(0.20);
 
                 if (getRuntime() > 2) {
                     resetRuntime();
@@ -118,7 +118,7 @@ public class Scrim2 extends OpMode {
 
         if (gamepad1.right_bumper && state != ShootingState.INTAKE) {
 
-            intake.setPower(0.5);
+            intake.setPower(0.3);
 
         }
         else if (state != ShootingState.INTAKE) {
