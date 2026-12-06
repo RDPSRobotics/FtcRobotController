@@ -12,7 +12,7 @@ enum ShootingState {START,SHOOT,INTAKE,END}
 public class Shooter_and_Intake extends OpMode {
 
     DcMotorEx flywheel;
-    PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(0,0,0,14.8);
+    PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(25,0,0,15);
     double highVelocity = 1350;
     double lowVelocity = 0;
     double velocityTolerance = 20;
