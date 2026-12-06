@@ -13,11 +13,13 @@ public class Shooter_and_Intake extends OpMode {
 
     DcMotorEx flywheel;
     PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(0,0,0,14.8);
-    double highVelocity = 1300;
+    double highVelocity = 1350;
     double lowVelocity = 0;
     double velocityTolerance = 20;
     ShootingState state = ShootingState.START;
     DcMotorEx intake;
+
+    static final double TICKS_PER_REV = 28;
 
     @Override
     public void init() {
@@ -52,7 +54,7 @@ public class Shooter_and_Intake extends OpMode {
                 break;
 
             case INTAKE:
-                intake.setPower(0.20);
+                intake.setPower(0.10);
 
                 if (getRuntime() > 2) {
                     resetRuntime();
@@ -75,6 +77,15 @@ public class Shooter_and_Intake extends OpMode {
                 }
                 break;
         }
+
+        double ticksPerSecond = flywheel.getVelocity();
+
+        // Convert ticks per second to RPM
+        double rpm = (ticksPerSecond / TICKS_PER_REV) * 60.0;
+
+        telemetry.addData("Ticks/Sec", ticksPerSecond);
+        telemetry.addData("Current RPM", rpm);
+
 
     }
 }
