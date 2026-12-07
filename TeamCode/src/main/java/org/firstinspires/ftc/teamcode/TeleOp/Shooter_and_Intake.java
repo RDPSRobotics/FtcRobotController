@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 enum ShootingState {START,SHOOT,INTAKE,END}
 @TeleOp
@@ -16,8 +17,11 @@ public class Shooter_and_Intake extends OpMode {
     double highVelocity = 1360;
     double lowVelocity = 0;
     double velocityTolerance = 20;
+
     ShootingState state = ShootingState.START;
     DcMotorEx intake;
+
+    ElapsedTime runtime = new ElapsedTime();
 
     static final double TICKS_PER_REV = 28;
 
@@ -30,7 +34,7 @@ public class Shooter_and_Intake extends OpMode {
         flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
 
         intake = hardwareMap.get(DcMotorEx.class, "intake");
-        intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     public void loop() {
@@ -47,21 +51,31 @@ public class Shooter_and_Intake extends OpMode {
 
                 if (Math.abs(flywheel.getVelocity() - highVelocity) <= velocityTolerance) {
 
-                    resetRuntime();
+                    runtime.reset();
                     state = ShootingState.INTAKE;
                 }
 
                 break;
 
             case INTAKE:
-                intake.setPower(0.0
-                );
 
-                if (getRuntime() > 2) {
-                    resetRuntime();
+                intake.setPower(0.75);
+
+                if (Math.abs(flywheel.getVelocity() - highVelocity) >= 100) {
+
+                    intake.setPower(0.0);
+
+                    state = ShootingState.SHOOT;
+
+                }
+                else if (runtime.seconds() >= 1) {
+
+                    runtime.reset();
 
                     state = ShootingState.END;
+
                 }
+
                 break;
 
             case END:
@@ -69,24 +83,20 @@ public class Shooter_and_Intake extends OpMode {
 
                 intake.setPower(0);
 
-                //Turn off auto alignment
-
-                if (getRuntime() > 1) {
-
+                if (runtime.seconds() >= 1) {
                     state = ShootingState.START;
-                    telemetry.addLine("Start");
                 }
+
+
                 break;
         }
 
         double ticksPerSecond = flywheel.getVelocity();
-
-        // Convert ticks per second to RPM
         double rpm = (ticksPerSecond / TICKS_PER_REV) * 60.0;
 
         telemetry.addData("Ticks/Sec", ticksPerSecond);
         telemetry.addData("Current RPM", rpm);
-
-
+        telemetry.addData("Shooting State", state);
+        telemetry.update();
     }
 }
