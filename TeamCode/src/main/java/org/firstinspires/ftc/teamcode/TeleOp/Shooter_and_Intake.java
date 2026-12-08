@@ -13,8 +13,8 @@ enum ShootingState {START,SHOOT,INTAKE,END}
 public class Shooter_and_Intake extends OpMode {
 
     DcMotorEx flywheel;
-    PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(33,0,0,15);
-    double highVelocity = 1360;
+    PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(30,0,0,15);
+    double highVelocity = 1275;
     double lowVelocity = 0;
     double velocityTolerance = 20;
 
@@ -59,7 +59,7 @@ public class Shooter_and_Intake extends OpMode {
 
             case INTAKE:
 
-                intake.setPower(0.75);
+                intake.setPower(0.65);
 
                 if (Math.abs(flywheel.getVelocity() - highVelocity) >= 100) {
 
