@@ -37,6 +37,8 @@ public class Scrim2 extends OpMode {
 
     boolean flowerStatus = false;
 
+    boolean curflowerStatus;
+
     @Override
     public void init() {
 
@@ -54,7 +56,8 @@ public class Scrim2 extends OpMode {
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         //-------------------Flower Init--------------------------
-        flowerServo = hardwareMap.get(DcMotorEx.class, "flowerServo")
+        flowerServo = hardwareMap.get(Servo.class, "flowerServo");
+        curflowerStatus = flowerStatus;
 
     }
 
@@ -66,6 +69,8 @@ public class Scrim2 extends OpMode {
         Shoot();
 
         setIntake();
+
+        setFlowerIntake();
 
     }
 
@@ -147,6 +152,23 @@ public class Scrim2 extends OpMode {
 
             intake.setPower(0);
 
+        }
+
+    }
+
+    public void setFlowerIntake() {
+
+        if (gamepad1.aWasPressed()) {
+
+            flowerStatus = !flowerStatus;
+
+        }
+
+        if (!flowerStatus) {
+            flowerServo.setPosition(0);
+        }
+        else if (flowerStatus) {
+            flowerServo.setPosition(1);
         }
 
     }
