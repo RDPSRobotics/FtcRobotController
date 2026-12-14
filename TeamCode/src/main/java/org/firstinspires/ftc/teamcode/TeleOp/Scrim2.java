@@ -37,7 +37,6 @@ public class Scrim2 extends OpMode {
 
     boolean flowerStatus = false;
 
-    boolean curflowerStatus;
 
     @Override
     public void init() {
@@ -57,7 +56,6 @@ public class Scrim2 extends OpMode {
 
         //-------------------Flower Init--------------------------
         flowerServo = hardwareMap.get(Servo.class, "flowerServo");
-        curflowerStatus = flowerStatus;
 
     }
 
