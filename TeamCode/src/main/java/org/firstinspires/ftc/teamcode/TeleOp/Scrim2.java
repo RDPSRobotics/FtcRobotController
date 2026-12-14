@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Mechanism.MecanumDrive;
 
@@ -18,14 +20,22 @@ public class Scrim2 extends OpMode {
 
     //------------------Shooter Variables----------------
     DcMotorEx flywheel;
-    PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(0,0,0,14.8);
-    double highVelocity = 1300;
+    PIDFCoefficients fpidfCoefficients = new PIDFCoefficients(30,0,0,15);
+    double highVelocity = 1275;
     double lowVelocity = 0;
     double velocityTolerance = 60;
     ShootingState state = ShootingState.START;
 
+    ElapsedTime runtime = new ElapsedTime();
+
     //-------------------Intake Variables---------------------
     DcMotorEx intake;
+
+    //------------------Flower Intake Variables---------------
+
+    Servo flowerServo;
+
+    boolean flowerStatus = false;
 
     @Override
     public void init() {
@@ -42,6 +52,9 @@ public class Scrim2 extends OpMode {
         //------------------Intake Init---------------------------
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        //-------------------Flower Init--------------------------
+        flowerServo = hardwareMap.get(DcMotorEx.class, "flowerServo")
 
     }
 
@@ -68,32 +81,43 @@ public class Scrim2 extends OpMode {
     public void Shoot() {
 
         switch (state) {
-
             case START:
                 if (gamepad1.rightTriggerWasPressed()){
 
                     state = ShootingState.SHOOT;
                 }
                 break;
-
             case SHOOT:
+
                 flywheel.setVelocity(highVelocity);
 
                 if (Math.abs(flywheel.getVelocity() - highVelocity) <= velocityTolerance) {
 
-                    resetRuntime();
+                    runtime.reset();
                     state = ShootingState.INTAKE;
                 }
+
                 break;
 
             case INTAKE:
-                intake.setPower(0.20);
 
-                if (getRuntime() > 2) {
-                    resetRuntime();
+                intake.setPower(0.65);
+
+                if (Math.abs(flywheel.getVelocity() - highVelocity) >= 100) {
+
+                    intake.setPower(0.0);
+
+                    state = ShootingState.SHOOT;
+
+                }
+                else if (runtime.seconds() >= 1) {
+
+                    runtime.reset();
 
                     state = ShootingState.END;
+
                 }
+
                 break;
 
             case END:
@@ -101,13 +125,11 @@ public class Scrim2 extends OpMode {
 
                 intake.setPower(0);
 
-                //Turn off auto alignment
-
-                if (getRuntime() > 1) {
-
+                if (runtime.seconds() >= 1) {
                     state = ShootingState.START;
-                    telemetry.addLine("Start");
                 }
+
+
                 break;
         }
 
@@ -118,7 +140,7 @@ public class Scrim2 extends OpMode {
 
         if (gamepad1.right_bumper && state != ShootingState.INTAKE) {
 
-            intake.setPower(0.3);
+            intake.setPower(0.1);
 
         }
         else if (state != ShootingState.INTAKE) {

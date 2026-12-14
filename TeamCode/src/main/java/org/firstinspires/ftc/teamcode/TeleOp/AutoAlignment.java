@@ -37,6 +37,10 @@ public class AutoAlignment extends OpMode {
 
     int stepIndex = 1;
 
+    final String alliance = "R";
+
+    double TIP_THRESHOLD_DEG = 15;
+
     @Override
     public void init() {
 
@@ -69,7 +73,7 @@ public class AutoAlignment extends OpMode {
         //Auto Align Rotation Logic
 
         if (gamepad1.left_trigger > 0.3) {
-            if (clusterDetection != null) {
+            if (clusterDetection.metadata.name == alliance && Math.abs(clusterDetection.ftcPose.pitch) < TIP_THRESHOLD_DEG) {
                 error = goalX - clusterDetection.ftcPose.bearing;
 
                 if (Math.abs(error) < angleTolerance) {
@@ -90,6 +94,9 @@ public class AutoAlignment extends OpMode {
                 }
             }
             else {
+                telemetry.addData("Alliance Color: ",clusterDetection.metadata.name);
+                telemetry.addData("April Tag Degree:" , clusterDetection.ftcPose.pitch);
+
                 lastTime = getRuntime();
                 lastError = 0;
             }
