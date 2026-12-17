@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Mechanism.MecanumDrive;
 
-@TeleOp
+@TeleOp(name = "MAIN")
 public class Scrim2 extends OpMode {
 
     //---------------Driving Variables-----------
@@ -57,6 +57,11 @@ public class Scrim2 extends OpMode {
         //-------------------Flower Init--------------------------
         flowerServo = hardwareMap.get(Servo.class, "flowerServo");
 
+        telemetry.addLine("MOVE USING JOYSTICK");
+        telemetry.addLine("SHOOT USING RT");
+        telemetry.addLine("INTAKE USING RB");
+        telemetry.addLine("FLOWER INTAKE USING A");
+
     }
 
     @Override
@@ -78,7 +83,7 @@ public class Scrim2 extends OpMode {
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
-        drive.drive(forward,-strafe,rotate);
+        drive.drive(-forward,-strafe,rotate);
     }
 
     public void Shoot() {
@@ -143,7 +148,7 @@ public class Scrim2 extends OpMode {
 
         if (gamepad1.right_bumper && state != ShootingState.INTAKE) {
 
-            intake.setPower(0.1);
+            intake.setPower(0.07);
 
         }
         else if (state != ShootingState.INTAKE) {
@@ -163,10 +168,10 @@ public class Scrim2 extends OpMode {
         }
 
         if (!flowerStatus) {
-            flowerServo.setPosition(0);
-        }
-        else if (flowerStatus) {
             flowerServo.setPosition(1);
+        }
+        else {
+            flowerServo.setPosition(0);
         }
 
     }
